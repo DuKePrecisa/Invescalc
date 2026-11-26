@@ -98,6 +98,11 @@
             font-size: 0.75rem;
         }
     </style>
+    <meta name="theme-color" content="#b45309" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="InvesCalc" />
+    <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+    <link id="pwa-manifest" rel="manifest" href="" />
 </head>
 <body>
 <!-- Barra de Rede DuKêPrecisa -->
@@ -111,6 +116,9 @@
       <a href="https://buscafarma.dukeprecisa.com.br" style="color:#cbd5e1; text-decoration:none;">💊 BuscaFarma</a>
       <a href="https://sites.google.com/view/dukeprecisa" target="_blank" rel="noopener" style="color:#c4b5fd; font-weight:600; text-decoration:none;">🛍️ Loja Parceira ↗</a>
     </div>
+      <button type="button" onclick="triggerPwaInstall()" style="background:#d97706; color:#fff; border:1px solid #fbbf24; border-radius:8px; padding:5px 11px; font-size:12px; font-weight:700; cursor:pointer;">
+       📲 Instalar App
+      </button>
   </div>
 </div>
     <!-- 1. Faixa de Cotações Deslizante no Topo -->
@@ -334,5 +342,57 @@
         <a href="termos.html" style="color: #666; text-decoration: none; margin: 0 10px;">Termos de Uso</a>
     </p>
     </footer>
+    <script>
+function generateInvestIcon(size) {
+  const c = document.createElement('canvas');
+  c.width = size; c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, size, size);
+  ctx.strokeStyle = '#f59e0b';
+  ctx.lineWidth = size * 0.08;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(size * 0.2, size * 0.72);
+  ctx.lineTo(size * 0.42, size * 0.52);
+  ctx.lineTo(size * 0.58, size * 0.62);
+  ctx.lineTo(size * 0.8, size * 0.28);
+  ctx.stroke();
+  return c.toDataURL('image/png');
+}
+
+(function initPwaInvest() {
+  document.getElementById('apple-touch-icon').href = generateInvestIcon(180);
+  const manifest = {
+    name: "InvesCalc — Simulador Financeiro",
+    short_name: "InvesCalc",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#0f172a",
+    theme_color: "#b45309",
+    icons: [
+      { src: generateInvestIcon(192), sizes: "192x192", type: "image/png", purpose: "any maskable" },
+      { src: generateInvestIcon(512), sizes: "512x512", type: "image/png", purpose: "any maskable" }
+    ]
+  };
+  document.getElementById('pwa-manifest').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    const sw = `self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).catch(()=>caches.match(e.request))));`;
+    navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
+  }
+})();
+
+let deferredPwaPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPwaPrompt = e; });
+
+function triggerPwaInstall() {
+  if (deferredPwaPrompt) {
+    deferredPwaPrompt.prompt();
+    deferredPwaPrompt.userChoice.finally(() => { deferredPwaPrompt = null; });
+  } else {
+    alert('Para instalar o InvesCalc no celular:\n\n• Android (Chrome): Toque nos 3 pontinhos e escolha "Instalar aplicativo".\n• iPhone (Safari): Toque em Compartilhar e selecione "Adicionar à Tela de Início".');
+  }
+}
+</script>
 </body>
 </html>
