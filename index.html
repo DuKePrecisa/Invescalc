@@ -271,7 +271,7 @@
             if (resCambio.status === 'fulfilled') {
                 if (resCambio.value.USDBRL) {
                     const usd = resCambio.value.USDBRL;
-                    const precoUsd = parseFloat(usd.bid).toFixed(2).replace('.', ',');
+                    const precoUsd = parseFloat(usd.bid).toFixed(3).replace('.', ',');
                     const varHtml = formatarVariacao(usd.pctChange);
 
                     document.getElementById('card-dolar').innerText = `R$ ${precoUsd}`;
@@ -280,7 +280,7 @@
                 }
                 if (resCambio.value.EURBRL) {
                     const eur = resCambio.value.EURBRL;
-                    const precoEur = parseFloat(eur.bid).toFixed(2).replace('.', ',');
+                    const precoEur = parseFloat(eur.bid).toFixed(3).replace('.', ',');
                     const varHtml = formatarVariacao(eur.pctChange);
                     tickerItens.push(`<div class="ticker-item"><span>Euro:</span> <span class="ticker-value">R$ ${precoEur}</span> (${varHtml})</div>`);
                 }
