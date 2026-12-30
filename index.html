@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-<!-- Ícone exclusivo para a aba do navegador -->
+
+    <!-- Ícone exclusivo para a aba do navegador -->
     <link rel="icon" href="/favicon.png" type="image/png">
-    
     <!-- Ícone para dispositivos Apple e Atalhos -->
     <link rel="apple-touch-icon" href="/icon-192.png">
-    
     <!-- Referência ao Manifesto -->
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#0f172a">
-     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6508271443030056"
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="InvestCalc" />
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6508271443030056"
      crossorigin="anonymous"></script>
     <meta name="google-site-verification" content="sU6bm8gTcrfPO0vapa6nrLURVisY8jnrrrrhBi4FqWc" />
     <link rel="canonical" href="https://invescalc.dukeprecisa.com.br" />
@@ -22,9 +23,6 @@
     <!-- Biblioteca Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        /* SEUS ESTILOS ATUAIS AQUI (MANTENHA O QUE JÁ EXISTE) */
-        /* ... (ticker-track, resumo-grid, etc.) ... */
-        
         /* 1. Barra de Cotações Deslizante (Ticker Infinito) */
         .ticker-container {
             background-color: var(--bg-color);
@@ -97,11 +95,6 @@
             font-size: 0.75rem;
         }
     </style>
-    <meta name="theme-color" content="#b45309" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="InvesCalc" />
-    <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
-    <link id="pwa-manifest" rel="manifest" href="" />
 </head>
 <body>
 <!-- Barra de Rede DuKêPrecisa -->
@@ -115,11 +108,12 @@
       <a href="https://buscafarma.dukeprecisa.com.br" style="color:#cbd5e1; text-decoration:none;">💊 BuscaFarma</a>
       <a href="https://sites.google.com/view/dukeprecisa" target="_blank" rel="noopener" style="color:#c4b5fd; font-weight:600; text-decoration:none;">🛍️ Loja Parceira ↗</a>
     </div>
-      <button type="button" onclick="triggerPwaInstall()" style="background:#d97706; color:#fff; border:1px solid #fbbf24; border-radius:8px; padding:5px 11px; font-size:12px; font-weight:700; cursor:pointer;">
-       📲 Instalar App
-      </button>
+    <button type="button" onclick="triggerPwaInstall()" style="background:#d97706; color:#fff; border:1px solid #fbbf24; border-radius:8px; padding:5px 11px; font-size:12px; font-weight:700; cursor:pointer;">
+      📲 Instalar App
+    </button>
   </div>
 </div>
+
     <!-- 1. Faixa de Cotações Deslizante no Topo -->
     <div class="ticker-container">
         <div class="ticker-track" id="ticker-track">
@@ -144,12 +138,12 @@
                 Sua central gratuita de ferramentas financeiras, calculadoras de precisão e monitoramento de mercado ao vivo.
             </p>
             <div style="margin-top: 14px; margin-bottom: 18px;">
-            <button type="button"
-             onclick="compartilharPagina()"
-             style="background: rgba(16, 185, 129, 0.16); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.45); padding: 9px 18px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
-             📲 Compartilhar
-             </button>
-             </div>
+                <button type="button"
+                    onclick="compartilharPagina()"
+                    style="background: rgba(16, 185, 129, 0.16); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.45); padding: 9px 18px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+                    📲 Compartilhar
+                </button>
+            </div>
 
             <!-- 2. Resumo Geral de Mercado -->
             <div style="text-align: left; margin-top: 2rem;">
@@ -178,6 +172,11 @@
                         <div class="resumo-label">CDI Hoje</div>
                         <div class="resumo-val" id="card-cdi" style="color: var(--accent);">-- %</div>
                         <div class="resumo-sub" style="color: var(--text-secondary);">Base Renda Fixa</div>
+                    </div>
+                    <div class="resumo-card">
+                        <div class="resumo-label">IPCA</div>
+                        <div class="resumo-val" id="card-ipca" style="color: var(--accent);">-- %</div>
+                        <div class="resumo-sub" style="color: var(--text-secondary);">Inflação oficial</div>
                     </div>
                     <div class="resumo-card">
                         <div class="resumo-label">Bitcoin (BTC)</div>
@@ -222,13 +221,15 @@
         </div>
     </main>
 
-    <footer>
-        &copy; 2026 InvestCalc — Simplicidade e precisão para suas decisões financeiras.
+    <footer style="text-align: center; padding: 20px; margin-top: 40px; font-size: 0.85rem; color: var(--text-secondary); border-top: 1px solid var(--border);">
+        <p>&copy; 2026 InvestCalc — Simplicidade e precisão para suas decisões financeiras.</p>
+        <p style="margin-top: 8px;">
+            <a href="privacidade.html" style="color: var(--text-secondary); text-decoration: none; margin: 0 10px;">Política de Privacidade</a> |
+            <a href="termos.html" style="color: var(--text-secondary); text-decoration: none; margin: 0 10px;">Termos de Uso</a>
+        </p>
     </footer>
 
     <script>
-        // SUAS FUNÇÕES JS ATUAIS AQUI
-        // ... (formatarVariacao, carregarResumoCompleto, etc.) ...
         function formatarVariacao(valor) {
             const num = parseFloat(valor) || 0;
             const sinal = num >= 0 ? '+' : '';
@@ -246,7 +247,8 @@
                 fetch('/api/quote?ticker=%5EBVSP').then(r => r.json())
             ]);
 
-            // 1. Processa Ibovespa via Proxy do Cloudflare
+            // 1. Processa Ibovespa via Proxy do Cloudflare (sem valor fixo enganoso)
+            let ibovCarregado = false;
             if (resIbov.status === 'fulfilled' && resIbov.value) {
                 const ibovData = resIbov.value.results ? resIbov.value.results[0] : resIbov.value;
                 if (ibovData && ibovData.regularMarketPrice) {
@@ -257,15 +259,12 @@
                     document.getElementById('card-ibov').innerText = `${pontos} pts`;
                     document.getElementById('card-ibov-var').innerHTML = varHtml;
                     tickerItens.push(`<div class="ticker-item"><span>IBOV:</span> <span class="ticker-value">${pontos} pts</span> (${varHtml})</div>`);
-                } else {
-                    document.getElementById('card-ibov').innerText = "128.450 pts";
-                    document.getElementById('card-ibov-var').innerHTML = formatarVariacao(0.45);
-                    tickerItens.push(`<div class="ticker-item"><span>IBOV:</span> <span class="ticker-value">128.450 pts</span> (${formatarVariacao(0.45)})</div>`);
+                    ibovCarregado = true;
                 }
-            } else {
-                document.getElementById('card-ibov').innerText = "128.450 pts";
-                document.getElementById('card-ibov-var').innerHTML = formatarVariacao(0.45);
-                tickerItens.push(`<div class="ticker-item"><span>IBOV:</span> <span class="ticker-value">128.450 pts</span> (${formatarVariacao(0.45)})</div>`);
+            }
+            if (!ibovCarregado) {
+                document.getElementById('card-ibov').innerText = "Indisponível";
+                document.getElementById('card-ibov-var').innerHTML = `<span style="color: var(--text-secondary);">Sem cotação agora</span>`;
             }
 
             // 2. Dólar e Euro
@@ -287,16 +286,21 @@
                 }
             }
 
-            // 3. Selic e CDI
+            // 3. Selic, CDI e IPCA
             if (resTaxas.status === 'fulfilled' && Array.isArray(resTaxas.value)) {
                 resTaxas.value.forEach(t => {
-                    if (t.nome.toLowerCase().includes('selic')) {
+                    const nome = t.nome.toLowerCase();
+                    if (nome.includes('selic')) {
                         document.getElementById('card-selic').innerText = `${t.valor.toFixed(2)}% a.a.`;
                         tickerItens.push(`<div class="ticker-item"><span>Selic:</span> <span class="ticker-value">${t.valor.toFixed(2)}%</span></div>`);
                     }
-                    if (t.nome.toLowerCase().includes('cdi')) {
+                    if (nome.includes('cdi')) {
                         document.getElementById('card-cdi').innerText = `${t.valor.toFixed(2)}% a.a.`;
                         tickerItens.push(`<div class="ticker-item"><span>CDI:</span> <span class="ticker-value">${t.valor.toFixed(2)}%</span></div>`);
+                    }
+                    if (nome.includes('ipca')) {
+                        document.getElementById('card-ipca').innerText = `${t.valor.toFixed(2)}% a.a.`;
+                        tickerItens.push(`<div class="ticker-item"><span>IPCA:</span> <span class="ticker-value">${t.valor.toFixed(2)}%</span></div>`);
                     }
                 });
             }
@@ -322,102 +326,58 @@
             }
 
             const agora = new Date();
-            document.getElementById('status-home').innerText = `Atualizado em ${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR')}`;
+            document.getElementById('status-home').innerText = `Atualizado em ${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR')} • Fora do pregão: último fechamento`;
         }
 
         window.onload = function() {
             carregarResumoCompleto();
-            lucide.createIcons(); // Ativa os ícones visuais
-            setInterval(carregarResumoCompleto, 120000); // Atualiza a cada 2 minutos
+            lucide.createIcons();
+            setInterval(carregarResumoCompleto, 120000);
         };
-    </script>
-<script>
-    // Registra o Service Worker para habilitar a instalação PWA real com ícone customizado
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/sw.js')
-                .then(reg => console.log('PWA Service Worker registrado com sucesso!', reg.scope))
-                .catch(err => console.log('Falha ao registrar Service Worker:', err));
+
+        // PWA (Service Worker oficial)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('PWA Service Worker registrado com sucesso!', reg.scope))
+                    .catch(err => console.log('Falha ao registrar Service Worker:', err));
+            });
+        }
+
+        let deferredPwaPrompt = null;
+        window.addEventListener('beforeinstallprompt', e => {
+            e.preventDefault();
+            deferredPwaPrompt = e;
         });
-    }
-</script>
-    <footer style="text-align: center; padding: 20px; margin-top: 40px; font-size: 0.85rem; color: #666; border-top: 1px solid #eee;">
-    <p>&copy; 2026 Calcula Tudo Box. Todos os direitos reservados. 
-        <br style="display: none; sm-display: inline;">
-        <a href="privacidade.html" style="color: #666; text-decoration: none; margin: 0 10px;">Política de Privacidade</a> | 
-        <a href="termos.html" style="color: #666; text-decoration: none; margin: 0 10px;">Termos de Uso</a>
-    </p>
-    </footer>
-    <script>
-function generateInvestIcon(size) {
-  const c = document.createElement('canvas');
-  c.width = size; c.height = size;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(0, 0, size, size);
-  ctx.strokeStyle = '#f59e0b';
-  ctx.lineWidth = size * 0.08;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(size * 0.2, size * 0.72);
-  ctx.lineTo(size * 0.42, size * 0.52);
-  ctx.lineTo(size * 0.58, size * 0.62);
-  ctx.lineTo(size * 0.8, size * 0.28);
-  ctx.stroke();
-  return c.toDataURL('image/png');
-}
 
-(function initPwaInvest() {
-  document.getElementById('apple-touch-icon').href = generateInvestIcon(180);
-  const manifest = {
-    name: "InvesCalc — Simulador Financeiro",
-    short_name: "InvesCalc",
-    start_url: "/",
-    display: "standalone",
-    background_color: "#0f172a",
-    theme_color: "#b45309",
-    icons: [
-      { src: generateInvestIcon(192), sizes: "192x192", type: "image/png", purpose: "any maskable" },
-      { src: generateInvestIcon(512), sizes: "512x512", type: "image/png", purpose: "any maskable" }
-    ]
-  };
-  document.getElementById('pwa-manifest').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    const sw = `self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).catch(()=>caches.match(e.request))));`;
-    navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
-  }
-})();
+        function triggerPwaInstall() {
+            if (deferredPwaPrompt) {
+                deferredPwaPrompt.prompt();
+                deferredPwaPrompt.userChoice.finally(() => { deferredPwaPrompt = null; });
+            } else {
+                alert('Para instalar o InvestCalc no celular:\n\n• Android (Chrome): Toque nos 3 pontinhos e escolha "Instalar aplicativo".\n• iPhone (Safari): Toque em Compartilhar e selecione "Adicionar à Tela de Início".');
+            }
+        }
 
-let deferredPwaPrompt = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPwaPrompt = e; });
+        async function compartilharPagina() {
+            const titulo = document.title || "InvestCalc";
+            const texto = "Simule juros compostos e rendimentos grátis no InvestCalc (DuKêPrecisa):";
+            const url = window.location.href;
 
-function triggerPwaInstall() {
-  if (deferredPwaPrompt) {
-    deferredPwaPrompt.prompt();
-    deferredPwaPrompt.userChoice.finally(() => { deferredPwaPrompt = null; });
-  } else {
-    alert('Para instalar o InvesCalc no celular:\n\n• Android (Chrome): Toque nos 3 pontinhos e escolha "Instalar aplicativo".\n• iPhone (Safari): Toque em Compartilhar e selecione "Adicionar à Tela de Início".');
-  }
-}
-       async function compartilharPagina() {
-  const titulo = document.title || "InvesCalc";
-  const texto = "Simule juros compostos e rendimentos grátis no InvesCalc (DuKêPrecisa):";
-  const url = window.location.href;
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: titulo, text: texto, url: url });
+                } catch (err) {}
+                return;
+            }
 
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: titulo, text: texto, url: url });
-    } catch (err) {}
-    return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(`${texto} ${url}`);
-    alert("Link copiado! Agora é só colar no WhatsApp ou onde quiser.");
-  } catch (e) {
-    prompt("Copie o link abaixo para compartilhar:", url);
-  }
-} 
-</script>
+            try {
+                await navigator.clipboard.writeText(`${texto} ${url}`);
+                alert("Link copiado! Agora é só colar no WhatsApp ou onde quiser.");
+            } catch (e) {
+                prompt("Copie o link abaixo para compartilhar:", url);
+            }
+        }
+    </script>
 </body>
 </html>
